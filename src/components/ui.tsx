@@ -117,7 +117,7 @@ export function SkeletonLesson({ label }: { label: string }) {
 export function DemoNotice() {
   return (
     <div className="rounded-xl border border-warn/30 bg-warn-soft text-warn px-4 py-3 text-sm">
-      Demo mode: the AI is not connected yet. Add <code className="font-mono">GEMINI_API_KEY</code> to{" "}
+      Demo mode: the AI is not connected yet. Add <code className="font-mono">ANTHROPIC_API_KEY</code> to{" "}
       <code className="font-mono">.env.local</code> to get real lessons and feedback.
     </div>
   );

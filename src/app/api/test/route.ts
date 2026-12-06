@@ -1,5 +1,5 @@
 import { demoTest } from "@/lib/ai/demo";
-import { generateJson, hasGeminiKey } from "@/lib/ai/gemini";
+import { generateJson, hasClaudeKey } from "@/lib/ai/claude";
 import { teacher, testPrompt, testSchema } from "@/lib/ai/prompts";
 import { aiFailure, readTopic } from "@/lib/ai/route-helpers";
 import type { Question } from "@/lib/types";
@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   if (parsed instanceof Response) return parsed;
   const { topic, body } = parsed;
 
-  if (!hasGeminiKey()) return Response.json({ data: demoTest(), demo: true });
+  if (!hasClaudeKey()) return Response.json({ data: demoTest(), demo: true });
 
   const focus = Array.isArray(body.focus)
     ? body.focus.filter((f): f is string => typeof f === "string").slice(0, 5)

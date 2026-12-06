@@ -1,5 +1,5 @@
 import { demoCheck } from "@/lib/ai/demo";
-import { generateJson, hasGeminiKey } from "@/lib/ai/gemini";
+import { generateJson, hasClaudeKey } from "@/lib/ai/claude";
 import { checkPrompt, checkSchema, teacher } from "@/lib/ai/prompts";
 import { aiFailure, jsonError, readTopic } from "@/lib/ai/route-helpers";
 import type { CheckResult, Question } from "@/lib/types";
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
     return jsonError("questions and answers are required");
   }
 
-  if (!hasGeminiKey()) return Response.json({ data: demoCheck(questions, answers), demo: true });
+  if (!hasClaudeKey()) return Response.json({ data: demoCheck(questions, answers), demo: true });
 
   try {
     const data = await generateJson<CheckResult>({

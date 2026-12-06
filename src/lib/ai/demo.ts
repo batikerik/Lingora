@@ -1,7 +1,7 @@
 import type { Topic } from "@/lib/curriculum";
 import type { CheckResult, Lesson, Question, Test } from "@/lib/types";
 
-// Placeholder content used when GEMINI_API_KEY is missing, so the whole flow can be tried offline.
+// Placeholder content used when ANTHROPIC_API_KEY is missing, so the whole flow can be tried offline.
 
 export function demoLesson(topic: Topic): Lesson {
   return {
@@ -19,7 +19,7 @@ export function demoLesson(topic: Topic): Lesson {
     mistakes: [
       { wrong: "She work in a bank.", right: "She works in a bank.", why: "В Present Simple с he/she/it к глаголу добавляется окончание -s." },
     ],
-    summary: "Добавьте GEMINI_API_KEY в .env.local, чтобы получать настоящие уроки.",
+    summary: "Добавьте ANTHROPIC_API_KEY в .env.local, чтобы получать настоящие уроки.",
   };
 }
 

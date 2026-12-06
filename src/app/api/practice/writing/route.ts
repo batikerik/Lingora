@@ -1,4 +1,4 @@
-import { generateJson, hasGeminiKey } from "@/lib/ai/gemini";
+import { generateJson, hasClaudeKey } from "@/lib/ai/claude";
 import { teacher, writingReviewPrompt, writingReviewSchema } from "@/lib/ai/prompts";
 import { aiFailure, jsonError, readBody } from "@/lib/ai/route-helpers";
 import { getLevel } from "@/lib/curriculum";
@@ -8,7 +8,7 @@ import type { WritingReview } from "@/lib/practice";
 export async function POST(req: Request) {
   const body = await readBody(req);
   if (body instanceof Response) return body;
-  if (!hasGeminiKey()) return jsonError("Writing review needs GEMINI_API_KEY.", 503);
+  if (!hasClaudeKey()) return jsonError("Writing review needs ANTHROPIC_API_KEY.", 503);
 
   const level = typeof body.level === "string" ? getLevel(body.level) : undefined;
   const lang = isLang(body.lang) ? body.lang : "en";

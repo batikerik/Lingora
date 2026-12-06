@@ -1,6 +1,6 @@
 import "server-only";
 import { getTopic, type Topic } from "@/lib/curriculum";
-import { hasGeminiKey } from "@/lib/ai/gemini";
+import { hasClaudeKey } from "@/lib/ai/claude";
 import { supabaseEnabled } from "@/lib/supabase/config";
 import { createSupabaseServer, currentUserId } from "@/lib/supabase/server";
 
@@ -40,7 +40,7 @@ export async function readBody(req: Request): Promise<Record<string, unknown> | 
 }
 
 async function checkAiQuota(): Promise<Response | null> {
-  if (!supabaseEnabled || !hasGeminiKey()) return null;
+  if (!supabaseEnabled || !hasClaudeKey()) return null;
   const supabase = await createSupabaseServer();
   const { data, error } = await supabase.rpc("use_ai_quota");
   if (error) {

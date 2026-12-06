@@ -20,13 +20,17 @@ npm install
 npm run dev
 ```
 
-Without a key the site runs in demo mode with placeholder lessons and tests.
+Without an `ANTHROPIC_API_KEY` the site runs in demo mode with placeholder lessons and tests.
 
-## Connect Gemini
+## Connect Claude
 
-1. Create a key at https://aistudio.google.com/apikey
-2. Copy `.env.example` to `.env.local` and paste the key into `GEMINI_API_KEY`
+Lessons, tests, practice, reading and written/spoken reviews use Claude Sonnet 5.5 (`claude-sonnet-5-5`, change with `CLAUDE_MODEL`).
+
+1. Create a key at https://console.anthropic.com
+2. Copy `.env.example` to `.env.local` and paste the key into `ANTHROPIC_API_KEY`
 3. Restart `npm run dev`
+
+Speaking practice (real-time voice) still uses Gemini Live, so it also needs `GEMINI_API_KEY` from https://aistudio.google.com/apikey.
 
 The key is used only on the server (`src/app/api/*`) and never reaches the browser.
 On Vercel, add the same variable under Project Settings → Environment Variables.
@@ -51,7 +55,7 @@ To invite someone later, add their email to the `allowed_emails` table. Progress
 ## Structure
 
 - `src/lib/curriculum.ts` — levels and topics
-- `src/lib/ai/` — Gemini client, prompts, demo fallback. To switch AI providers, replace `gemini.ts`
+- `src/lib/ai/` — Claude client, prompts, demo fallback. To switch AI providers, replace `claude.ts`
 - `src/app/api/live-token` — one-time Live API token locked to the conversation's instruction (model: `GEMINI_LIVE_MODEL`, default `gemini-3.8-live`)
 - `src/lib/audio.ts`, `src/lib/use-live-conversation.ts`, `src/components/speaking-app.tsx` — microphone, playback and the Speaking page
 - `src/lib/progress.ts` — progress storage (Supabase when configured, localStorage otherwise)

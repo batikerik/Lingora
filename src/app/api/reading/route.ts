@@ -1,4 +1,4 @@
-import { generateJson, hasGeminiKey } from "@/lib/ai/gemini";
+import { generateJson, hasClaudeKey } from "@/lib/ai/claude";
 import { readingPrompt, readingSchema, teacher } from "@/lib/ai/prompts";
 import { aiFailure, jsonError, readBody } from "@/lib/ai/route-helpers";
 import { getLevel } from "@/lib/curriculum";
@@ -8,7 +8,7 @@ import type { Reading } from "@/lib/reading";
 export async function POST(req: Request) {
   const body = await readBody(req);
   if (body instanceof Response) return body;
-  if (!hasGeminiKey()) return jsonError("New texts need GEMINI_API_KEY.", 503);
+  if (!hasClaudeKey()) return jsonError("New texts need ANTHROPIC_API_KEY.", 503);
 
   const level = typeof body.level === "string" ? getLevel(body.level) : undefined;
   if (!level) return jsonError("Unknown level");
