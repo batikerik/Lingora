@@ -115,8 +115,10 @@ const EN_SEEDS: Record<LevelId, TopicSeed[]> = {
   A2: [
     ["grammar", "Past Simple: regular verbs", "Worked, played, studied — and spelling rules."],
     ["grammar", "Past Simple: irregular verbs", "Went, saw, bought — the most common forms."],
+    ["grammar", "Past Simple: was and were", "I was tired. They were at school. Was it good?"],
     ["grammar", "Past Continuous", "I was walking when it started to rain."],
     ["grammar", "Present Simple vs Present Continuous", "I work here vs I'm working now."],
+    ["grammar", "Word order in questions", "Where do you live? Do you like tea? Is she at home?"],
     ["grammar", "There was / there were", "Describing places and things in the past."],
     ["grammar", "Future: going to", "Plans and predictions based on evidence."],
     ["grammar", "Future: will", "Decisions, promises and predictions."],
@@ -128,6 +130,7 @@ const EN_SEEDS: Record<LevelId, TopicSeed[]> = {
     ["grammar", "Must, have to, should", "Obligation and advice."],
     ["grammar", "Verb + -ing or to-infinitive", "I enjoy swimming, I want to swim."],
     ["grammar", "Infinitive of purpose", "I went to the shop to buy some milk."],
+    ["grammar", "Imperatives and let's", "Open the door, please. Let's go to the park."],
     ["grammar", "Adverbs of manner", "Quickly, well, carefully."],
     ["grammar", "Present Perfect: ever and never", "Have you ever been to Paris? I've never tried sushi."],
     ["vocabulary", "House and home", "Rooms, furniture and describing your home."],
