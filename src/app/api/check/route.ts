@@ -22,7 +22,6 @@ export async function POST(req: Request) {
       system: teacher(topic.lang),
       prompt: checkPrompt(topic, questions, answers),
       schema: checkSchema,
-      temperature: 0.2,
     });
     return Response.json({ data, demo: false });
   } catch (err) {

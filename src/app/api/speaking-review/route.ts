@@ -28,7 +28,6 @@ export async function POST(req: Request) {
       system: teacher(lang),
       prompt: reviewPrompt(lang, level.id, scenario, turns.slice(-80)),
       schema: reviewSchema,
-      temperature: 0.3,
     });
     return Response.json({ data, demo: false });
   } catch (err) {

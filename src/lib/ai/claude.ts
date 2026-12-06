@@ -33,13 +33,11 @@ function toJsonSchema(node: unknown): unknown {
 /**
  * Calls Claude and returns the result parsed into the shape described by `schema`.
  * The model is asked to answer through one tool, so the output matches the schema.
- * (Forcing a specific tool_choice is not supported by this model.)
  */
 export async function generateJson<T>(opts: {
   system: string;
   prompt: string;
   schema: object;
-  temperature?: number;
 }): Promise<T> {
   const key = process.env.ANTHROPIC_API_KEY;
   if (!key) throw new Error("ANTHROPIC_API_KEY is not set");
@@ -54,7 +52,6 @@ export async function generateJson<T>(opts: {
     body: JSON.stringify({
       model: process.env.CLAUDE_MODEL || DEFAULT_MODEL,
       max_tokens: 8192,
-      temperature: Math.min(opts.temperature ?? 0.7, 1),
       system: `${opts.system}\n\nAlways answer by calling the ${TOOL_NAME} tool.`,
       messages: [{ role: "user", content: opts.prompt }],
       tools: [

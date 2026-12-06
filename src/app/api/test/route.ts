@@ -22,7 +22,6 @@ export async function POST(req: Request) {
       system: teacher(topic.lang),
       prompt: testPrompt(topic, QUESTION_COUNT, focus),
       schema: testSchema,
-      temperature: 0.9,
     });
     const questions: Question[] = raw.questions.map((q, i) => ({
       ...q,

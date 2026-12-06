@@ -20,7 +20,6 @@ export async function POST(req: Request) {
       system: teacher(lang),
       prompt: readingPrompt(lang, level.id, topic),
       schema: readingSchema,
-      temperature: 0.9,
     });
     const plain = (s: string) => s.replace(/\*\*?|__/g, "");
     const data: Reading = {

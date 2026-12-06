@@ -36,7 +36,6 @@ export async function POST(req: Request) {
         focus: strings(body.focus, 5),
       }),
       schema: practiceSchemas[info.id],
-      temperature: 0.9,
     });
     const strip = (s: string) => s.replace(/\*\*?/g, "");
     // The AI tends to put the right answer first, so options are shuffled here.

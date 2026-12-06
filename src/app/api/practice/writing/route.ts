@@ -22,7 +22,6 @@ export async function POST(req: Request) {
       system: teacher(lang),
       prompt: writingReviewPrompt(lang, level.id, task, text),
       schema: writingReviewSchema,
-      temperature: 0.3,
     });
     return Response.json({ data: { ...data, score: Math.max(1, Math.min(10, Math.round(data.score))) }, demo: false });
   } catch (err) {
